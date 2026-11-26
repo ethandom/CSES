@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 4.3)
+project(CSES)
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O2 -Wall")
+add_executable(CSES IntroductoryProblems/wierd_algorithm.cpp)
