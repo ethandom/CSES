@@ -1,2 +1,13 @@
-/cmake-build-debug
+# Compiled solutions from run_tests.py
+IntroductoryProblems/*/sol
+problems/*/sol.exe
+
+# CLion / CMake build folders
+cmake-build-*/
+build/
+
+# CLion project settings (personal, machine-specific)
 .idea/
+
+# macOS
+.DS_Store
