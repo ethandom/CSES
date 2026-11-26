@@ -43,6 +43,7 @@ file(GLOB PROBLEM_DIRS LIST_DIRECTORIES true "${CMAKE_SOURCE_DIR}/*/*")
 foreach(dir ${PROBLEM_DIRS})
     if(EXISTS "${dir}/main.cpp")
         get_filename_component(name "${dir}" NAME)
-        add_executable(${name} "${dir}/main.cpp")
+        add_executable(${name} "${dir}/main.cpp"
+                IntroductoryProblems/missing-number/main.cpp)
     endif()
 endforeach()
