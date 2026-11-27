@@ -44,6 +44,9 @@ foreach(dir ${PROBLEM_DIRS})
     if(EXISTS "${dir}/main.cpp")
         get_filename_component(name "${dir}" NAME)
         add_executable(${name} "${dir}/main.cpp"
-                IntroductoryProblems/missing-number/main.cpp)
+                IntroductoryProblems/missing-number/main.cpp
+                IntroductoryProblems/repetitions/main.cpp
+                IntroductoryProblems/increasing-array/main.cpp
+                IntroductoryProblems/permutations/main.cpp)
     endif()
 endforeach()
