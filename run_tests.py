@@ -44,6 +44,31 @@ def find_gcc():
     return "g++"
 
 
+def show_first_difference(expected, got):
+    """Print the first line (and token) where the outputs differ, with a little context."""
+    exp_lines = [l.split() for l in expected.strip().splitlines()]
+    got_lines = [l.split() for l in got.strip().splitlines()]
+    for i in range(max(len(exp_lines), len(got_lines))):
+        e = exp_lines[i] if i < len(exp_lines) else None
+        g = got_lines[i] if i < len(got_lines) else None
+        if e != g:
+            print(f"    first difference on output line {i + 1}:")
+            print(f"      expected: {preview(' '.join(e), 200) if e is not None else '<no more lines>'}")
+            print(f"      got:      {preview(' '.join(g), 200) if g is not None else '<no more lines>'}")
+            if e and g:
+                for j in range(min(len(e), len(g))):
+                    if e[j] != g[j]:
+                        if len(e) > 1:
+                            print(f"      (value #{j + 1} on that line: expected {e[j]}, got {g[j]})")
+                        break
+            if i > 0:
+                print(f"      line {i} was fine: {preview(' '.join(exp_lines[i - 1]), 120)}")
+            return
+    # Lines match token-wise but overall tokens didn't (e.g. values split across lines differently)
+    print(f"    expected: {preview(expected)}")
+    print(f"    got:      {preview(got)}")
+
+
 def preview(text, limit=300):
     text = text.strip()
     return text if len(text) <= limit else text[:limit] + " ..."
@@ -114,9 +139,13 @@ def main():
         if "PASS" not in verdict and first_fail is None:
             first_fail = n
             if "WA" in verdict:
+                got_path = os.path.splitext(inp)[0] + ".got"
+                with open(got_path, "w", encoding="utf-8") as f:
+                    f.write(got)
                 print(f"    input:    {preview(data.decode(errors='replace'), 200)}")
-                print(f"    expected: {preview(expected)}")
-                print(f"    got:      {preview(got)}")
+                show_first_difference(expected, got)
+                print(f"    full output saved to tests/{os.path.basename(got_path)}")
+                print(f"    compare:  diff {os.path.relpath(expected_path)} {os.path.relpath(got_path)}")
             if r.stderr:
                 print(f"    stderr:   {preview(r.stderr.decode(errors='replace'))}")
 

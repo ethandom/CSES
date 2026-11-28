@@ -1,7 +1,7 @@
 # Compiled solutions from run_tests.py
 IntroductoryProblems/*/sol
 problems/*/sol.exe
-
+*.got
 # CLion / CMake build folders
 cmake-build-*/
 build/
