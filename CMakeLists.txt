@@ -49,6 +49,7 @@ foreach(dir ${PROBLEM_DIRS})
                 IntroductoryProblems/increasing-array/main.cpp
                 IntroductoryProblems/permutations/main.cpp
                 IntroductoryProblems/number-spiral/main.cpp
-                IntroductoryProblems/two-knights/main.cpp)
+                IntroductoryProblems/two-knights/main.cpp
+                IntroductoryProblems/two-sets/main.cpp)
     endif()
 endforeach()
