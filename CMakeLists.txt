@@ -51,6 +51,7 @@ foreach(dir ${PROBLEM_DIRS})
                 IntroductoryProblems/number-spiral/main.cpp
                 IntroductoryProblems/two-knights/main.cpp
                 IntroductoryProblems/two-sets/main.cpp
-                IntroductoryProblems/bit-strings/main.cpp)
+                IntroductoryProblems/bit-strings/main.cpp
+                IntroductoryProblems/trailing-zeros/main.cpp)
     endif()
 endforeach()
